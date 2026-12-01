@@ -1,2 +1,8 @@
 Link zum Repository:
 https://github.com/ElianaSarfert/Point_and_Click_Adventure.git
+Prototype branch
+https://github.com/ElianaSarfert/Point_and_Click_Adventure.git
+Name:prototype
+
+
+tag: g2-greenlight
