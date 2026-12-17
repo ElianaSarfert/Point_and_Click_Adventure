@@ -20,24 +20,24 @@ func _process(_delta):
 
 func handle_mouse_interaction_hover(interaction_type):
 	match interaction_type:
-		"info":
+		Types.InteractionTypes.info:
 			cursor_sprite.texture = cursor_info
 			$AnimationPlayer.play("info_hover")
-		"pickUp":
+		Types.InteractionTypes.pickUp:
 			cursor_sprite.texture = cursor_pick_hover
 			$AnimationPlayer.play("pick_hover")
-		"item":
+		Types.InteractionTypes.item:
 			cursor_sprite.texture = cursor_use
 			$AnimationPlayer.play("use_hover")
 
 func handle_mouse_interaction_click(interaction_type):
 	$AnimationPlayer.play("RESET")
 	match interaction_type:
-		"info":
+		Types.InteractionTypes.info:
 			cursor_sprite.texture = null
-		"pickUp":
+		Types.InteractionTypes.pickUp:
 			cursor_sprite.texture = cursor_pick_click
-		"item":
+		Types.InteractionTypes.item:
 			cursor_sprite.texture = null
 			
 func handle_mouse_interaction_exit():

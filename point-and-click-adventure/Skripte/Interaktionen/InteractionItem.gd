@@ -1,13 +1,9 @@
-class_name Umgebungs_Interaktion extends Node
+class_name Umgebungs_Interaktion extends Interaction
 
-@onready var destination = get_node("Position2D").get_global_position()
-@export var player_interaction_animation : String
 @onready var info_box_position : Node2D = $BoxPosition2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
-var interaction_type = "item"
 @export var interaction_entry : String
 @export var correct_item : StringName
-@export var RIGHT : bool
 @export var initial_texture : Texture2D
 @export var second_texture : Texture2D
 @export var next_interaction_entry : String

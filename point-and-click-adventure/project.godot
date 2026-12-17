@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 ItemInteractionDescription="*uid://c8a0kofddu1nc"
 Globals="*uid://dmg7a0m5orppk"
+Types="*uid://wdu8g3wud5op"
 
 [display]
 

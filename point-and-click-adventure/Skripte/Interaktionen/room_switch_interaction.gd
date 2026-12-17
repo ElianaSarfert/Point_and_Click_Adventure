@@ -1,9 +1,6 @@
-extends Node
+class_name RoomSwitch_Interaction extends Interaction
 
-@onready var destination = get_node("Position2D").get_global_position()
-@export var player_interaction_animation : String
-var interaction_type = "interact"
-@export var RIGHT : bool
+
 @export var new_room : String
 
 

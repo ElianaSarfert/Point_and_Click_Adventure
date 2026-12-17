@@ -87,15 +87,15 @@ func _on_interaction_objects_input_event(viewport: Node, event: InputEvent, shap
 	
 	
 	match interaction_type:
-		"info": 
+		Types.InteractionTypes.info: 
 			interaction_objects.get_child(shape_idx).InfoCard = card_info
 			card_info.set_info_text(
 				interaction_objects.get_child(shape_idx).text
 			)
 			card_info.global_position = interaction_objects.get_child(shape_idx).card_position_2d.get_global_transform_with_canvas().origin
-		"pickUp":
+		Types.InteractionTypes.pickUp:
 			interaction_objects.get_child(shape_idx).inventory = inventory
-		"item":
+		Types.InteractionTypes.item:
 			interaction_objects.get_child(shape_idx).inventory = inventory
 			interaction_objects.get_child(shape_idx).interaction_box_message = interaction_box_message
 			interaction_box_message.global_position = interaction_objects.get_child(shape_idx).info_box_position.get_global_transform_with_canvas().origin

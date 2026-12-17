@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cuxkjxwbdxlys"]
 
-[ext_resource type="Script" uid="uid://b40rkht4oevuq" path="res://room_switch_interaction.gd" id="1_nvcb1"]
+[ext_resource type="Script" uid="uid://b40rkht4oevuq" path="res://Skripte/Interaktionen/room_switch_interaction.gd" id="1_nvcb1"]
 [ext_resource type="Texture2D" uid="uid://dvmnbwyibkjiu" path="res://Assets/Dummy/bomb_shrine.png" id="2_u7460"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]

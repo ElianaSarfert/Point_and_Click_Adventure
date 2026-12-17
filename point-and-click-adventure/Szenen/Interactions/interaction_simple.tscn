@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ule5k6rf5pva"]
 
-[ext_resource type="Script" uid="uid://dspm6tu1dt0mo" path="res://Skripte/Interaktionen/InteractionTemplate.gd" id="1_ypwtx"]
+[ext_resource type="Script" uid="uid://selrlwgtuhfe" path="res://Skripte/Interaktionen/emptyInteraction.gd" id="1_ya7dw"]
 [ext_resource type="Texture2D" uid="uid://chj2fyy3qmp1s" path="res://icon.svg" id="2_g4vr1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6f8o3"]
@@ -161,7 +161,8 @@ _data = {
 
 [node name="Simple" type="CollisionShape2D" unique_id=476889718]
 shape = SubResource("RectangleShape2D_6f8o3")
-script = ExtResource("1_ypwtx")
+script = ExtResource("1_ya7dw")
+interaction_type = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1532686006]
 position = Vector2(0.49999946, 0.5000002)
