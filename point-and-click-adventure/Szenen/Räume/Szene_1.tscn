@@ -18,7 +18,9 @@
 [ext_resource type="Resource" uid="uid://41dh6v0vctue" path="res://Ressources/key.tres" id="12_v0v8l"]
 [ext_resource type="Resource" uid="uid://jp1lr48wqa6k" path="res://Ressources/crest.tres" id="13_v7o0c"]
 [ext_resource type="PackedScene" uid="uid://cuxkjxwbdxlys" path="res://Szenen/Interactions/room_switch_interaction.tscn" id="14_418h0"]
+[ext_resource type="PackedScene" uid="uid://bdoiqia61ey6w" path="res://Szenen/Interactions/item_interaction.tscn" id="16_j3obe"]
 [ext_resource type="PackedScene" uid="uid://ci7rbc60m0mu3" path="res://Szenen/UI/interaction_box_message.tscn" id="16_urg18"]
+[ext_resource type="Texture2D" uid="uid://cgi36b0vqij7m" path="res://Assets/Dummy/Inventar/BackPackClosed.png" id="17_7ppgq"]
 [ext_resource type="PackedScene" uid="uid://dgpul3iniqbxj" path="res://Szenen/UI/Mouse/Cursor.tscn" id="17_x1vep"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjmdj"]
@@ -372,6 +374,7 @@ radius = 72.06247
 [node name="Control" type="Node2D" unique_id=885251370]
 position = Vector2(574, 329)
 script = ExtResource("1_k3l1v")
+room_name = "room1"
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=673112126]
 z_index = 1
@@ -445,6 +448,9 @@ script = ExtResource("9_elhvx")
 interaction_entry = "GODOT_PUPPET"
 correct_item = &"key"
 RIGHT = true
+initial_texture = ExtResource("10_8rogh")
+second_texture = ExtResource("7_h34ww")
+next_interaction_entry = "HEAD"
 
 [node name="Sprite2D" type="Sprite2D" parent="InteractionObjects/Random InteractionItem" unique_id=958436493]
 position = Vector2(0.49999946, 0.5000002)
@@ -504,6 +510,13 @@ script = ExtResource("9_vhyf6")
 [node name="CardPosition2D" type="Node2D" parent="InteractionObjects/Random InteractionRead" unique_id=776413413]
 position = Vector2(-99, -185)
 
+[node name="Second_Stage" parent="InteractionObjects" unique_id=1185262148 instance=ExtResource("16_j3obe")]
+position = Vector2(194, 113)
+interaction_entry = "HEAD"
+correct_item = &"wappen"
+initial_texture = ExtResource("7_h34ww")
+second_texture = ExtResource("17_7ppgq")
+
 [node name="Room_Switch_Interaction" parent="InteractionObjects" unique_id=2090592813 instance=ExtResource("14_418h0")]
 position = Vector2(329, 48)
 new_room = "Szene_2"
@@ -534,4 +547,5 @@ position = Vector2(510, 290)
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="input_event" from="InteractionObjects" to="." method="_on_interaction_objects_input_event"]
 [connection signal="mouse_exited" from="InteractionObjects" to="." method="_on_interaction_objects_mouse_exited"]
+[connection signal="animation_finished" from="InteractionObjects/Random InteractionItem/Sprite2D/AnimationPlayer" to="InteractionObjects/Random InteractionItem" method="_on_animation_player_animation_finished"]
 [connection signal="closed_dialog" from="UI/CardInfo" to="." method="_on_card_info_closed_dialog"]

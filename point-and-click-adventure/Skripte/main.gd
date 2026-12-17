@@ -8,14 +8,22 @@ extends Node2D
 @onready var inventory: Node2D = $UI/Inventory
 @onready var interaction_box_message: Control = $UI/InteractionBoxMessage
 @onready var cursor: Node2D = $UI/Cursor
-
+@export var room_name : String
 
 var navigation_map
 enum{IDLE, MOVE, CLIMB, INTERACT}
+var interactions: Array
 
+func _ready() -> void:
+	for interaction_object in interaction_objects.get_children():
+		if interaction_object is Umgebungs_Interaktion:
+			interaction_object.interaction_completed.connect(_on_interaction_completed)
+	var array_name: String = "interactions_" + room_name
+	interactions = Globals.get(array_name)
+	update_interactions()
 
-
-
+func _on_interaction_completed() -> void:
+	update_interactions()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !(event is InputEventMouseButton):
@@ -108,3 +116,16 @@ func _on_card_info_closed_dialog() -> void:
 
 func _on_interaction_objects_mouse_exited() -> void:
 	cursor.handle_mouse_interaction_exit()
+
+
+
+
+func update_interactions():
+	for interaction_object in interaction_objects.get_children():
+		if interaction_object is Umgebungs_Interaktion:
+			if interaction_object.interaction_entry in interactions:
+				interaction_object.show()
+				interaction_object.set_deferred("disabled", false)
+			else:
+				interaction_object.hide()
+				interaction_object.set_deferred("disabled", true)

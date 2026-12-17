@@ -8,3 +8,12 @@ var inventory_size = 6
 
 func _ready() -> void:
 	Globals.inventory_content.resize(Globals.inventory_size)
+
+
+
+#Interactions
+#Room1
+var interactions_room1 = ["GODOT_PUPPET"]
+
+#Room2
+var interactions_room2 = []
